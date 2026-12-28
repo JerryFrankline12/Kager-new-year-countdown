@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kager New Year Countdown 2027</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #0f172a;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    transition: background 1s ease;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #00ffea;
+  }
+
+  #countdown {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .time-box {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    min-width: 90px;
+    box-shadow: 0 0 15px rgba(0,255,234,0.3);
+    transition: all 0.3s ease;
+  }
+
+  .time-box h2 {
+    font-size: 2.5rem;
+    margin: 0;
+  }
+  
+  .time-box p {
+    margin: 5px 0 0;
+    font-size: 1rem;
+    opacity: 0.8;
+  }
+
+  /* NEW ANIMATIONS */
+  @keyframes rgbBg {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  @keyframes shakeGlow {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px #fff; }
+    50% { transform: scale(1.1); box-shadow: 0 0 40px #00ffea; }
+  }
+</style>
+</head>
+<body>
+
+<h1 id="title">🎊 Countdown to New Year 2027 🎊</h1>
+
+<div id="countdown">
+  <div class="time-box"><h2 id="days">00</h2><p>Days</p></div>
+  <div class="time-box"><h2 id="hours">00</h2><p>Hours</p></div>
+  <div class="time-box"><h2 id="minutes">00</h2><p>Minutes</p></div>
+  <div class="time-box"><h2 id="seconds">00</h2><p>Seconds</p></div>
+</div>
+
+<script>
+// 1. SET TARGET DATE
+const targetDate = new Date("Jan 1, 2027 00:00:00").getTime();
+
+// 2. CONFETTI SYSTEM
+const canvas = document.createElement('canvas');
+canvas.id = "effects";
+canvas.style.position = "fixed";
+canvas.style.top = "0";
+canvas.style.left = "0";
+canvas.style.width = "100%";
+canvas.style.height = "100%";
+canvas.style.pointerEvents = "none";
+canvas.style.zIndex = "999";
+document.body.appendChild(canvas);
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+function createConfetti() {
+  for(let i=0; i<5; i++){
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -10,
+      size: Math.random() * 8 + 2,
+      speedY: Math.random() * 3 + 2,
+      color: `hsl(${Math.random()*360}, 100%, 50%)`
+    });
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p, i) => {
+    p.y += p.speedY;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+    if(p.y > canvas.height) particles.splice(i,1);
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// 3. COUNTDOWN LOGIC
+let confettiInterval;
+let tenMinTriggered = false;
+
+const timer = setInterval(function() {
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+  
+  // Time calculations
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  
+  // Update HTML
+  document.getElementById("days").innerText = days;
+  document.getElementById("hours").innerText = hours;
+  document.getElementById("minutes").innerText = minutes;
+  document.getElementById("seconds").innerText = seconds;
+  
+  const tenMinutes = 10 * 60 * 1000; // 10 min in ms
+
+  // LAST 10 MINUTES EFFECT
+  if(distance <= tenMinutes && distance > 0 && !tenMinTriggered){
+    tenMinTriggered = true;
+    document.body.style.background = "linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000)";
+    document.body.style.backgroundSize = "400% 400%";
+    document.body.style.animation = "rgbBg 2s ease infinite";
+    
+    document.querySelectorAll('.time-box').forEach(box => {
+      box.style.animation = "shakeGlow 0.5s infinite";
+    });
+    
+    confettiInterval = setInterval(createConfetti, 200);
+  }
+
+  // WHEN TIME IS UP
+  if (distance < 0) {
+    clearInterval(timer);
+    clearInterval(confettiInterval);
+    for(let i=0; i<100; i++) createConfetti(); // big burst
+    document.getElementById("title").innerText = "🎉 HAPPY NEW YEAR 2027! 🎉";
+    document.getElementById("countdown").style.display = "none";
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
