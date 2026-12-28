@@ -1,239 +1,970 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kager New Year Countdown 2027</title>
+<meta name="theme-color" content="#000000">
+<title>KVC Endtime Church | New Year 2027</title>
+
 <style>
-  body {
+* {
     margin: 0;
     padding: 0;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a, #7c3aed);
-    background-size: 300% 300%;
-    animation: bgMove 20s ease infinite;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080808;
     color: white;
-    font-family: 'Arial', sans-serif;
+}
+
+header {
+    padding: 22px 6%;
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #343434;
+    background: #050505;
+}
+
+.brand h2 {
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    color: #c9a85b;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.year-label {
+    color: #d6b76b;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 15px;
+}
+
+.hero-label {
+    color: #d4b46a;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 9vw, 85px);
+    font-weight: normal;
+    letter-spacing: 5px;
+}
+
+.hero h2 {
+    color: #d7b86e;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin: 12px 0 25px;
+    letter-spacing: 10px;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: auto;
+    color: #bdbdbd;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.divider {
+    width: 100px;
+    height: 1px;
+    background: #c8a75e;
+    margin: 35px auto;
+}
+
+.scripture {
+    color: #d9c48e;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.scripture small {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-style: normal;
+    font-size: 11px;
+    margin-top: 12px;
+    letter-spacing: 3px;
+    color: #999;
+}
+
+.countdown-heading {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.time-box {
+    width: 140px;
+    padding: 23px 10px;
+    border: 1px solid #756039;
+    background: #111;
+}
+
+.time-box span {
+    display: block;
+    color: #e1c47c;
+    font-size: 48px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-box small {
+    display: block;
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+#countdown-message {
+    color: #aaa;
+    margin: 30px 0;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: .2s;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+.gold-btn {
+    padding: 14px 25px;
+    border: none;
+    background: #d6b56c;
+    color: #080808;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 6px;
+}
+
+.outline-btn {
+    padding: 13px 23px;
+    border: 1px solid #d6b56c;
+    background: transparent;
+    color: #e2c47c;
+    font-weight: bold;
+    margin: 6px;
+}
+
+.section {
+    padding: 70px 7%;
+    text-align: center;
+    background: #101010;
+    border-top: 1px solid #292929;
+}
+
+.section h2 {
+    color: #d9b96e;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    max-width: 650px;
+    margin: auto;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.wishes-container {
+    max-width: 700px;
+    margin: 35px auto 0;
+    padding: 30px;
+    background: #090909;
+    border: 1px solid #49402e;
+    text-align: left;
+}
+
+.wishes-container label {
+    display: block;
+    color: #d8b96f;
+    font-size: 13px;
+    margin: 18px 0 9px;
+}
+
+.wishes-container input,
+.wishes-container select {
+    width: 100%;
+    padding: 14px;
+    background: #171717;
+    border: 1px solid #555;
+    color: white;
+    font-size: 14px;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 15px;
+    background: #d5b46b;
+    color: black;
+    font-weight: bold;
+    border: none;
+    margin-top: 25px;
+}
+
+.wish-result {
+    display: none;
+    padding: 22px;
+    margin-top: 20px;
+    background: #171717;
+    border-left: 3px solid #d5b46b;
+    color: #eee;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-wrap;
+}
+
+.wish-actions {
+    display: none;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.wish-actions button {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #c7a45b;
+    color: #e3c57e;
+}
+
+.verse-section {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.verse-section h2 {
+    color: #d8b96f;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 30px;
+}
+
+.verse-section p {
+    max-width: 650px;
+    margin: 25px auto;
+    color: #ccc;
+    line-height: 2;
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+footer {
+    padding: 35px 15px;
+    text-align: center;
+    background: #030303;
+    border-top: 1px solid #333;
+}
+
+footer h3 {
+    color: #d7b86d;
+    letter-spacing: 3px;
+    font-size: 15px;
+}
+
+footer p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+footer strong {
+    color: #d6b56c;
+}
+
+#projection {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #000;
+    color: white;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
     flex-direction: column;
+    padding: 20px;
+    overflow: hidden;
+}
+
+#projection.active {
+    display: flex;
+}
+
+.projection-church {
+    color: #d8b96f;
+    font-size: clamp(16px, 3vw, 27px);
+    letter-spacing: 7px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.projection-title {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: normal;
+    letter-spacing: 7px;
+    margin-bottom: 15px;
+}
+
+.projection-year {
+    color: #d9b96f;
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 8vw, 85px);
+    margin-bottom: 45px;
+}
+
+.projection-countdown {
+    display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    text-align: center;
-    overflow: hidden;
-  }
-  
-  h1 {
-    font-size: 2.5rem;
-    margin-bottom: 30px;
-    text-shadow: 0 0 20px #00ffea;
-    z-index: 10;
-  }
+    gap: clamp(10px, 3vw, 40px);
+    width: 100%;
+}
 
-  #countdown {
+.projection-time {
+    min-width: 0;
+    flex: 1;
+    max-width: 230px;
+}
+
+.projection-time span {
+    display: block;
+    font-size: clamp(45px, 11vw, 125px);
+    font-weight: bold;
+    color: white;
+    font-variant-numeric: tabular-nums;
+}
+
+.projection-time small {
+    color: #d8b96f;
+    letter-spacing: 4px;
+    font-size: clamp(9px, 1.5vw, 16px);
+}
+
+.projection-message {
+    color: #aaa;
+    margin-top: 50px;
+    font-size: clamp(12px, 2vw, 20px);
+    letter-spacing: 2px;
+}
+
+.projection-footer {
+    color: #777;
+    position: absolute;
+    bottom: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.projection-controls {
+    position: absolute;
+    top: 15px;
+    right: 15px;
     display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
-    z-index: 10;
-  }
+    gap: 8px;
+    z-index: 5;
+}
 
-  .time-box {
-    background: rgba(30, 41, 59, 0.7);
-    backdrop-filter: blur(10px);
-    padding: 20px;
-    border-radius: 15px;
-    min-width: 90px;
-    border: 2px solid rgba(0,255,234,0.3);
-    box-shadow: 0 0 20px rgba(0,255,234,0.4);
-    transition: all 0.3s ease;
-  }
+.projection-controls button {
+    padding: 10px 14px;
+    background: #222;
+    border: 1px solid #806b43;
+    color: white;
+}
 
-  .time-box h2 {
-    font-size: 2.5rem;
-    margin: 0;
-  }
-  
-  .time-box p {
-    margin: 5px 0 0;
-    font-size: 1rem;
-    opacity: 0.8;
-  }
+#projection.celebrating .projection-title {
+    color: #e4c36f;
+    font-size: clamp(35px, 7vw, 85px);
+    animation: celebrationZoom 1.2s ease;
+}
 
-  .credit {
-    position: fixed;
-    bottom: 15px;
-    font-size: 14px;
-    opacity: 0.8;
-    z-index: 10;
-  }
+#projection.celebrating .projection-year {
+    font-size: clamp(90px, 19vw, 200px);
+    animation: yearPulse 1.5s infinite alternate;
+}
 
-  /* ANIMATIONS */
-  @keyframes bgMove {
-    0% {background-position: 0% 50%;}
-    50% {background-position: 100% 50%;}
-    100% {background-position: 0% 50%;}
-  }
+#projection.celebrating .projection-message {
+    color: #e4c36f;
+}
 
-  @keyframes shakeGlow {
-    0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 20px #fff; }
-    25% { transform: scale(1.1) rotate(-2deg); }
-    50% { transform: scale(1.1) rotate(2deg); box-shadow: 0 0 40px #00ffea; }
-    75% { transform: scale(1.1) rotate(-2deg); }
-  }
+@keyframes celebrationZoom {
+    from { transform: scale(.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes yearPulse {
+    to { transform: scale(1.08); }
+}
+
+#fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#projection.celebrating > :not(canvas) {
+    z-index: 2;
+}
+
+@media(max-width: 600px) {
+    header { padding: 18px 12px; }
+    .brand h2 { font-size: 13px; }
+    .brand p { font-size: 8px; }
+    .year-label { font-size: 12px; }
+    .time-box { width: 42%; }
+    .time-box span { font-size: 38px; }
+    .projection-church { letter-spacing: 3px; }
+    .projection-title { letter-spacing: 3px; }
+    .projection-countdown { gap: 5px; }
+    .projection-time small { letter-spacing: 1px; }
+    .projection-message { margin-top: 35px; }
+}
+
+@media(max-height: 550px) {
+    .projection-church { margin-bottom: 10px; }
+    .projection-title { margin-bottom: 5px; }
+    .projection-year { margin-bottom: 10px; }
+    .projection-message { margin-top: 15px; }
+}
 </style>
 </head>
+
 <body>
 
-<h1 id="title">🎊 Countdown to New Year 2027 🎊</h1>
+<header>
+    <div class="brand">
+        <h2>KVC ENDTIME CHURCH</h2>
+        <p>FAITH • HOPE • LOVE</p>
+    </div>
+    <div class="year-label">2027</div>
+</header>
 
-<div id="countdown">
-  <div class="time-box"><h2 id="days">00</h2><p>Days</p></div>
-  <div class="time-box"><h2 id="hours">00</h2><p>Hours</p></div>
-  <div class="time-box"><h2 id="minutes">00</h2><p>Minutes</p></div>
-  <div class="time-box"><h2 id="seconds">00</h2><p>Seconds</p></div>
+<section class="hero">
+
+    <div class="hero-label">A SPECIAL CHURCH CELEBRATION</div>
+
+    <h1>NEW YEAR</h1>
+    <h2>2027</h2>
+
+    <p class="hero-description">
+        Let us enter a new year with thanksgiving,
+        renewed faith and confidence in God's promises.
+        A new chapter begins.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="scripture">
+        "Behold, I will do a new thing; now it shall spring forth."
+        <small>ISAIAH 43:19</small>
+    </div>
+
+    <div class="countdown-heading">COUNTDOWN TO 2027</div>
+
+    <div class="countdown">
+        <div class="time-box">
+            <span id="days">00</span>
+            <small>DAYS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+        </div>
+    </div>
+
+    <p id="countdown-message">
+        Every second brings us closer to a new beginning.
+    </p>
+
+    <button class="gold-btn" onclick="openProjection()">
+        ⛶ FULL SCREEN PROJECTION
+    </button>
+
+    <button class="outline-btn" onclick="testCelebration()">
+        TEST NEW YEAR ANIMATION
+    </button>
+
+</section>
+
+<section class="section" id="wishes">
+
+    <h2>New Year Wishes Generator</h2>
+
+    <p class="section-description">
+        Create and share New Year greetings, prayers and blessings
+        with your family, friends and fellow church members.
+    </p>
+
+    <div class="wishes-container">
+
+        <label for="personName">Recipient's Name</label>
+        <input id="personName" placeholder="Enter name (optional)">
+
+        <label for="wishType">Choose Message Category</label>
+
+        <select id="wishType">
+            <option value="general">General New Year Wishes</option>
+            <option value="prayer">Prayers and Blessings</option>
+            <option value="family">Family Wishes</option>
+            <option value="church">Church Members</option>
+            <option value="leadership">Church Leadership</option>
+            <option value="youth">Youth and Young People</option>
+            <option value="encouragement">Encouragement</option>
+            <option value="scripture">Bible-Inspired Wishes</option>
+        </select>
+
+        <button class="generate-btn" onclick="generateWish()">
+            GENERATE NEW YEAR WISH
+        </button>
+
+        <div class="wish-result" id="wishResult"></div>
+
+        <div class="wish-actions" id="wishActions">
+            <button onclick="copyWish()">COPY</button>
+            <button onclick="shareWish()">SHARE</button>
+            <button onclick="generateWish()">ANOTHER WISH</button>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="verse-section">
+    <h2>Our Declaration for 2027</h2>
+    <p>
+        We enter this new year with faith and thanksgiving.
+        May God guide our paths, strengthen our families
+        and establish the work of our hands.
+    </p>
+    <div class="scripture">PSALM 90:17</div>
+</section>
+
+<footer>
+    <h3>KVC ENDTIME CHURCH</h3>
+    <p>Welcome to 2027 — A Year of Faith, Hope and New Beginnings.</p>
+    <p>Website developed by <strong>Jerry Frankline</strong></p>
+    <p>© 2026 - 2027 KVC Endtime Church</p>
+</footer>
+
+<div id="projection">
+
+    <canvas id="fireworks"></canvas>
+
+    <div class="projection-controls">
+        <button onclick="toggleProjectionFullscreen()">⛶ Fullscreen</button>
+        <button onclick="closeProjection()">✕ Exit</button>
+    </div>
+
+    <div class="projection-church">
+        KVC ENDTIME CHURCH
+    </div>
+
+    <div class="projection-title" id="projectionTitle">
+        NEW YEAR COUNTDOWN
+    </div>
+
+    <div class="projection-year" id="projectionYear">
+        2027
+    </div>
+
+    <div class="projection-countdown" id="projectionCountdown">
+
+        <div class="projection-time">
+            <span id="pDays">00</span>
+            <small>DAYS</small>
+        </div>
+
+        <div class="projection-time">
+            <span id="pHours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="projection-time">
+            <span id="pMinutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="projection-time">
+            <span id="pSeconds">00</span>
+            <small>SECONDS</small>
+        </div>
+
+    </div>
+
+    <div class="projection-message" id="projectionMessage">
+        A NEW BEGINNING • A NEW CHAPTER • A NEW YEAR
+    </div>
+
+    <div class="projection-footer">
+        DEVELOPED BY JERRY FRANKLINE
+    </div>
+
 </div>
 
-<p class="credit">Developed by Jerry Frankline Yudaha</p>
-
-<!-- SLOW MUSIC -->
-<audio id="bgMusic" loop>
-  <source src="https://cdn.pixabay.com/audio/2024/09/27/audio_2b5f7a8e3b.mp3" type="audio/mpeg">
-</audio>
-
 <script>
-// 1. SET TARGET DATE
-const targetDate = new Date("Jan 1, 2027 00:00:00").getTime();
+const targetDate = new Date("2027-01-01T00:00:00+03:00").getTime();
 
-// 2. PARTICLE SYSTEM: CONFETTI + FIREWORKS
-const canvas = document.createElement('canvas');
-canvas.id = "effects";
-canvas.style.position = "fixed";
-canvas.style.top = "0";
-canvas.style.left = "0";
-canvas.style.width = "100%";
-canvas.style.height = "100%";
-canvas.style.pointerEvents = "none";
-canvas.style.zIndex = "1";
-document.body.appendChild(canvas);
-const ctx = canvas.getContext('2d');
-
+let projectionOpen = false;
+let celebrationActive = false;
+let testMode = false;
+let fireworkInterval;
+let animationFrames = [];
 let particles = [];
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-window.addEventListener('resize', () => {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+
+const wishes = {
+    general: [
+        "May 2027 bring you renewed hope, abundant joy and countless reasons to thank God. May every step you take be guided by His wisdom and love. Happy New Year!",
+        "Welcome to 2027! May your days be filled with peace, your heart with gratitude and your life with God's unending grace.",
+        "May this new year open doors of opportunity and bring you closer to God's purpose for your life."
+    ],
+    prayer: [
+        "May the Lord go before you in 2027, guide your decisions, strengthen your faith and protect your family. May His peace remain with you throughout the year. Amen.",
+        "Heavenly Father, may this new year be filled with Your presence. Give us wisdom, strength and grace to follow Your Word. Amen.",
+        "May God bless the work of your hands, establish your plans according to His will and fill your heart with peace."
+    ],
+    family: [
+        "Happy New Year to you and your family! May your home be filled with love, unity, forgiveness and the presence of God throughout 2027.",
+        "May the Lord strengthen your family, provide for your needs and fill your home with peace and joy."
+    ],
+    church: [
+        "Happy New Year, beloved member of KVC Endtime Church! May we continue growing together in faith, serving God faithfully and sharing His love with our community.",
+        "May 2027 bring spiritual growth, unity, revival and greater commitment to God's Kingdom. May God bless every member of our church.",
+        "May our church become stronger in prayer, deeper in the Word and greater in love."
+    ],
+    leadership: [
+        "Happy New Year to our church leaders! May God grant you wisdom, strength and spiritual understanding as you continue serving His people.",
+        "May the Lord renew your strength, bless your service and guide your leadership throughout 2027."
+    ],
+    youth: [
+        "Happy New Year to the young generation! May 2027 be a year of wisdom, discipline, purpose and spiritual growth.",
+        "May God help you discover your purpose, develop your talents and become a positive influence in your generation."
+    ],
+    encouragement: [
+        "Keep trusting God, remain courageous and continue moving forward. May your faith grow stronger throughout 2027.",
+        "A new year brings fresh opportunities to learn, grow and become stronger. Never stop trusting God's promises."
+    ],
+    scripture: [
+        "May the Lord bless you and keep you; may His face shine upon you and be gracious to you throughout 2027. Numbers 6:24-26.",
+        "Trust in the Lord with all your heart and allow Him to direct your paths throughout this new year. Proverbs 3:5-6.",
+        "May you find hope and confidence in God's promises throughout this new year. Jeremiah 29:11."
+    ]
+};
+
+function updateCountdown() {
+
+    if (testMode) return;
+
+    const difference = targetDate - Date.now();
+
+    if (difference <= 0) {
+        setTime("00", "00", "00", "00");
+        document.getElementById("countdown-message").textContent = "WELCOME TO 2027!";
+
+        if (!celebrationActive) startCelebration();
+        return;
+    }
+
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference % 86400000) / 3600000);
+    const minutes = Math.floor((difference % 3600000) / 60000);
+    const seconds = Math.floor((difference % 60000) / 1000);
+
+    setTime(days, hours, minutes, seconds);
+}
+
+function setTime(d, h, m, s) {
+
+    const values = [
+        ["days", "pDays", d],
+        ["hours", "pHours", h],
+        ["minutes", "pMinutes", m],
+        ["seconds", "pSeconds", s]
+    ];
+
+    values.forEach(([mainId, projectionId, value]) => {
+        const formatted = String(value).padStart(2, "0");
+        document.getElementById(mainId).textContent = formatted;
+        document.getElementById(projectionId).textContent = formatted;
+    });
+}
+
+function openProjection() {
+
+    projectionOpen = true;
+
+    document.getElementById("projection").classList.add("active");
+
+    if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    }
+}
+
+function toggleProjectionFullscreen() {
+
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+        document.exitFullscreen();
+    }
+}
+
+function closeProjection() {
+
+    projectionOpen = false;
+
+    if (celebrationActive) {
+        stopCelebration();
+    }
+
+    document.getElementById("projection").classList.remove("active");
+
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+    }
+}
+
+document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && projectionOpen) {
+        projectionOpen = false;
+        document.getElementById("projection").classList.remove("active");
+
+        if (celebrationActive) stopCelebration();
+    }
 });
 
-// CONFETTI
-function createConfetti() {
-  for(let i=0; i<8; i++){
-    particles.push({
-      x: Math.random() * canvas.width,
-      y: -10,
-      size: Math.random() * 8 + 3,
-      speedY: Math.random() * 3 + 1,
-      speedX: (Math.random() - 0.5) * 2,
-      color: `hsl(${Math.random()*360}, 100%, 60%)`,
-      type: 'confetti'
-    });
-  }
-}
-
-// FIREWORKS
-function createFirework() {
-  let x = Math.random() * canvas.width;
-  let y = canvas.height;
-  for(let i=0; i<50; i++){
-    particles.push({
-      x: x,
-      y: y,
-      size: Math.random() * 4 + 1,
-      speedY: -Math.random() * 8 - 5,
-      speedX: (Math.random() - 0.5) * 8,
-      color: `hsl(${Math.random()*360}, 100%, 70%)`,
-      type: 'firework',
-      life: 100
-    });
-  }
-}
-
-function animateParticles() {
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  particles.forEach((p, i) => {
-    p.x += p.speedX || 0;
-    p.y += p.speedY;
-    if(p.type === 'firework'){
-      p.speedY += 0.15; // gravity
-      p.life--;
-      if(p.life < 80) ctx.globalAlpha = p.life / 80;
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        projectionOpen = false;
+        document.getElementById("projection").classList.remove("active");
+        if (celebrationActive) stopCelebration();
     }
-    
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    
-    if(p.y > canvas.height || p.life <= 0) particles.splice(i,1);
-  });
-  requestAnimationFrame(animateParticles);
+});
+
+function testCelebration() {
+    openProjection();
+    startCelebration();
 }
-animateParticles();
 
-// 3. COUNTDOWN LOGIC
-let confettiInterval;
-let fireworkInterval;
-let tenMinTriggered = false;
-let tenSecTriggered = false;
-const music = document.getElementById('bgMusic');
-music.volume = 0.3; // slow music volume
+function startCelebration() {
 
-const timer = setInterval(function() {
-  const now = new Date().getTime();
-  const distance = targetDate - now;
-  
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-  
-  document.getElementById("days").innerText = days;
-  document.getElementById("hours").innerText = hours;
-  document.getElementById("minutes").innerText = minutes;
-  document.getElementById("seconds").innerText = seconds;
-  
-  const tenMinutes = 10 * 60 * 1000;
-  const tenSeconds = 10 * 1000;
+    if (celebrationActive) return;
 
-  // LAST 10 MINUTES: MORE LIVELY
-  if(distance <= tenMinutes && distance > tenSeconds && !tenMinTriggered){
-    tenMinTriggered = true;
-    music.play(); // START SLOW MUSIC
-    confettiInterval = setInterval(createConfetti, 150);
-  }
+    celebrationActive = true;
+    testMode = true;
 
-  // LAST 10 SECONDS: FIREWORKS CRAZY
-  if(distance <= tenSeconds && distance > 0 && !tenSecTriggered){
-    tenSecTriggered = true;
-    document.querySelectorAll('.time-box').forEach(box => {
-      box.style.animation = "shakeGlow 0.3s infinite";
-    });
-    fireworkInterval = setInterval(createFirework, 300); // MORE FIREWAX
-    confettiInterval = setInterval(createConfetti, 50); // FASTER CONFETTI
-  }
+    document.getElementById("projection").classList.add("active");
+    document.getElementById("projection").classList.add("celebrating");
 
-  // WHEN TIME IS UP
-  if (distance < 0) {
-    clearInterval(timer);
-    clearInterval(confettiInterval);
+    document.getElementById("projectionTitle").textContent = "HAPPY NEW YEAR";
+    document.getElementById("projectionYear").textContent = "2027";
+    document.getElementById("projectionMessage").textContent =
+        "KVC ENDTIME CHURCH WISHES YOU A BLESSED NEW YEAR!";
+
+    document.getElementById("projectionCountdown").style.display = "none";
+
+    launchFireworks();
+    fireworkInterval = setInterval(launchFireworks, 1000);
+}
+
+function stopCelebration() {
+
+    celebrationActive = false;
+    testMode = false;
+
     clearInterval(fireworkInterval);
-    for(let i=0; i<200; i++) createFirework(); // MEGA BURST
-    document.getElementById("title").innerText = "🎉 HAPPY NEW YEAR 2027! 🎉";
-    document.getElementById("countdown").style.display = "none";
-    music.volume = 0.6; // louder celebration
-  }
-}, 1000);
+
+    animationFrames.forEach(cancelAnimationFrame);
+    animationFrames = [];
+
+    particles = [];
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    document.getElementById("projection").classList.remove("celebrating");
+
+    document.getElementById("projectionTitle").textContent = "NEW YEAR COUNTDOWN";
+    document.getElementById("projectionYear").textContent = "2027";
+
+    document.getElementById("projectionMessage").textContent =
+        "A NEW BEGINNING • A NEW CHAPTER • A NEW YEAR";
+
+    document.getElementById("projectionCountdown").style.display = "flex";
+
+    updateCountdown();
+}
+
+function launchFireworks() {
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ["#e9c46a", "#ffffff", "#f5a623", "#d6b56c", "#f3e4b4"];
+
+    for (let i = 0; i < 6; i++) {
+
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height * .65;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        for (let j = 0; j < 55; j++) {
+
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 5 + 1;
+
+            particles.push({
+                x, y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                alpha: 1,
+                color
+            });
+        }
+    }
+
+    if (!animationFrames.length) animateFireworks();
+}
+
+function animateFireworks() {
+
+    if (!celebrationActive) return;
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .035;
+        p.alpha -= .012;
+
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+
+    particles = particles.filter(p => p.alpha > 0);
+
+    const frame = requestAnimationFrame(animateFireworks);
+    animationFrames = [frame];
+}
+
+function generateWish() {
+
+    const name = document.getElementById("personName").value.trim();
+    const category = document.getElementById("wishType").value;
+
+    const messages = wishes[category];
+    const message = messages[Math.floor(Math.random() * messages.length)];
+
+    currentWish = (name ? "Dear " + name + ",\n\n" : "") +
+        message +
+        "\n\nWith love and prayers,\nKVC ENDTIME CHURCH";
+
+    const result = document.getElementById("wishResult");
+
+    result.textContent = currentWish;
+    result.style.display = "block";
+
+    document.getElementById("wishActions").style.display = "flex";
+}
+
+let currentWish = "";
+
+async function copyWish() {
+
+    try {
+        await navigator.clipboard.writeText(currentWish);
+        alert("Message copied successfully!");
+    } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = currentWish;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        alert("Message copied successfully!");
+    }
+}
+
+async function shareWish() {
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "KVC Endtime Church - New Year 2027",
+                text: currentWish
+            });
+        } catch (error) {}
+    } else {
+        copyWish();
+    }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 </script>
 
 </body>
